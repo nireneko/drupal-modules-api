@@ -217,7 +217,7 @@ export class DrupalOrgClient {
 
   constructor(options: DrupalOrgClientOptions = {}) {
     this.timeoutMs = (options.timeoutSeconds ?? 15) * 1000;
-    this.fetchFn = options.fetchFn ?? fetch;
+    this.fetchFn = options.fetchFn ?? ((input, init) => fetch(input, init));
     this.sleepFn = options.sleepFn ?? defaultSleep;
   }
 
