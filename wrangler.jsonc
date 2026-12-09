@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drupal-modules-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "drupal-modules-db",
+      "database_id": "local-drupal-modules-db",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "READ_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "WRITE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Drupal Modules API",
+    "APP_VERSION": "1.0.0",
+    "API_V1_PREFIX": "/api/v1",
+    "DRUPAL_CACHE_TTL_SECONDS": "1209600",
+    "DRUPAL_HTTP_CACHE_MAX_AGE_SECONDS": "86400",
+    "DRUPAL_REQUEST_TIMEOUT_SECONDS": "15",
+    "DRUPAL_MAX_MODULES_PER_REQUEST": "20"
+  }
+}
