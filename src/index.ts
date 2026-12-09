@@ -77,9 +77,33 @@ export function createApp(): OpenAPIHono<{ Bindings: Bindings }> {
       info: {
         title: config.appName,
         version: config.appVersion,
-        description:
-          "Public Open Source API for querying Drupal contributed module releases and reporting module upgrade outcomes.",
+        description: [
+          "Public Open Source API for querying Drupal contributed module releases compatible with a target Drupal core version, and for recording/querying real-world module upgrade outcomes.",
+          "",
+          "### Highlights",
+          "- **Release compatibility (`/api/v1/drupal-modules/versions`)**: Fetches and caches release metadata from `updates.drupal.org` in Cloudflare D1, supporting HTTP conditional requests via `ETag` and `If-None-Match`.",
+          "- **Upgrade history (`/api/v1/drupal-modules/upgrades`)**: Community-reported upgrade attempts between Drupal core major versions. Source module versions are automatically normalized to `major.minor` (e.g. `2.2.1` → `2.2`) while preserving the exact reported version.",
+          "- **Public & rate-limited**: No API key is required. Read and write endpoints are protected by per-IP Cloudflare rate limits.",
+        ].join("\n"),
+        license: {
+          name: "MIT",
+          url: "https://opensource.org/licenses/MIT",
+        },
       },
+      tags: [
+        {
+          name: "Drupal Modules",
+          description: "Query published contributed module releases compatible with a target Drupal core version.",
+        },
+        {
+          name: "Drupal Module Upgrades",
+          description: "Report and query historical outcomes of Drupal module upgrades between core major versions.",
+        },
+        {
+          name: "Infrastructure",
+          description: "Service health and operational status endpoints.",
+        },
+      ],
     };
   });
 
