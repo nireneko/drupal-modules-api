@@ -16,8 +16,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply drupal-modules-db --remote"
   },
   "dependencies": {
+    "@hono/swagger-ui": "^0.6.3",
     "@hono/zod-openapi": "^1.6.4",
-    "@scalar/hono-api-reference": "^0.12.30",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "hono": "^4.13.24",

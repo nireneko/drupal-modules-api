@@ -11,12 +11,12 @@ Built with **TypeScript**, **Hono**, **Cloudflare Workers**, and **Cloudflare D1
 - **HTTP Caching** with `Cache-Control: public, max-age=86400`, SHA-256 `ETag`, and `304 Not Modified` support.
 - **Append-only Upgrade History** (`POST` / `GET /api/v1/drupal-modules/upgrades`) to record and query real-world module upgrade attempts across Drupal core majors.
 - **Native Cloudflare Workers Rate Limiting** (`READ_LIMITER` and `WRITE_LIMITER`) with zero external dependencies.
-- **OpenAPI 3.1 & Interactive Docs** auto-generated at `/openapi.json` and `/docs` (Scalar).
+- **OpenAPI 3.1 & Interactive Docs** auto-generated at `/openapi.json` and `/docs` (Swagger UI).
 - **Public & CORS-enabled**: no API key required.
 
 ## Tech Stack
 
-- [Hono](https://hono.dev/) + `@hono/zod-openapi` + `zod` + `@scalar/hono-api-reference`
+- [Hono](https://hono.dev/) + `@hono/zod-openapi` + `zod` + `@hono/swagger-ui`
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) + [Drizzle ORM](https://orm.drizzle.team/) + `drizzle-kit`
 - [`fast-xml-parser`](https://github.com/NaturalIntelligence/fast-xml-parser)
 - [Vitest](https://vitest.dev/) + `@cloudflare/vitest-pool-workers`
@@ -27,7 +27,7 @@ Built with **TypeScript**, **Hono**, **Cloudflare Workers**, and **Cloudflare D1
 |---|---|---|
 | `GET` | `/health` | Health check (`{ "status": "ok" }`, does not query D1). |
 | `GET` | `/openapi.json` | Auto-generated OpenAPI 3.1 specification. |
-| `GET` | `/docs` | Interactive Scalar API documentation. |
+| `GET` | `/docs` | Interactive Swagger UI API documentation. |
 | `GET` | `/api/v1/drupal-modules/versions` | Published releases compatible with `core` for a comma-separated list of `modules`. |
 | `POST` | `/api/v1/drupal-modules/upgrades` | Record a module upgrade attempt (`success` or `failed`). |
 | `GET` | `/api/v1/drupal-modules/upgrades` | Query upgrade history by `module` and `from_version` (normalized to `major.minor`). |

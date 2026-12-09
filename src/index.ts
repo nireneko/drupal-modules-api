@@ -1,5 +1,5 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
-import { Scalar } from "@scalar/hono-api-reference";
+import { swaggerUI } from "@hono/swagger-ui";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { getAppConfig, type Bindings } from "./env";
@@ -83,13 +83,7 @@ export function createApp(): OpenAPIHono<{ Bindings: Bindings }> {
     };
   });
 
-  app.get(
-    "/docs",
-    Scalar({
-      url: "/openapi.json",
-      pageTitle: "Drupal Modules API Docs",
-    }),
-  );
+  app.get("/docs", swaggerUI({ url: "/openapi.json" }));
 
   return app;
 }
